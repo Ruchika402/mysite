@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% load portfolio_filters %}
+
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="section-title">About Me</h1>
+    
+    <div class="about-content">
+        <div class="about-image">
+            {% comment %} 
+            Add your image to portfolio/static/portfolio/images/about.jpg
+            <img src="{% static 'portfolio/images/about.jpg' %}" alt="About Me">
+            {% endcomment %}
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                        padding: 3rem; 
+                        text-align: center; 
+                        border-radius: 20px;
+                        font-size: 4rem;">
+                📸
+            </div>
+        </div>
+        
+        <div class="about-text">
+            <p>Hello! I'm John, a passionate Django developer with 3+ years of experience building web applications. I love creating solutions that solve real-world problems and make people's lives easier.</p>
+            
+            <p>My journey in web development started when I built my first website in college. Since then, I've worked with startups and enterprises to deliver high-quality applications.</p>
+            
+            <p>When I'm not coding, you can find me:</p>
+            <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                <li>📚 Reading tech books</li>
+                <li>🎮 Playing video games</li>
+                <li>✍️ Writing technical blogs</li>
+                <li>🏃 Running outdoors</li>
+            </ul>
+            
+            <p style="margin-top: 1rem;">Fun fact: I've written over 50,000 lines of Django code! 
+            <strong>({{ "I have written over fifty thousand lines of Django code across various projects"|truncate_bio:20 }})</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="section-title">Experience & Education</h2>
+    <div style="margin-top: 1rem;">
+        <h3>💼 Senior Django Developer - TechCorp</h3>
+        <p style="color: #667eea;">2022 - Present</p>
+        <p>Leading development of enterprise applications, mentoring junior developers.</p>
+        
+        <h3 style="margin-top: 1rem;">🎓 BSc Computer Science</h3>
+        <p style="color: #667eea;">2018 - 2022</p>
+        <p>University of Technology - Graduated with Honors</p>
+    </div>
+</div>
+{% endblock %}

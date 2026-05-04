@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Me{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="section-title">Get In Touch</h1>
+    
+    {% if success_message %}
+        <div class="success-message">
+            ✅ {{ success_message }}
+        </div>
+    {% endif %}
+    
+    <form method="POST" class="contact-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" name="name" required 
+                   value="{{ form_data.name|default:'' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required
+                   value="{{ form_data.email|default:'' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="general" {% if form_data.subject == 'general' %}selected{% endif %}>General Inquiry</option>
+                <option value="project" {% if form_data.subject == 'project' %}selected{% endif %}>Project Collaboration</option>
+                <option value="job" {% if form_data.subject == 'job' %}selected{% endif %}>Job Opportunity</option>
+                <option value="feedback" {% if form_data.subject == 'feedback' %}selected{% endif %}>Feedback</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea id="message" name="message" required 
+                      placeholder="Please share your message...">{{ form_data.message|default:'' }}</textarea>
+        </div>
+        
+        <button type="submit" class="btn-submit">Send Message ✉️</button>
+    </form>
+    
+    {% if submitted_data %}
+        <div style="margin-top: 2rem; padding: 1rem; background: #f5f5f5; border-radius: 8px;">
+            <h3>📋 Your Message (Preview):</h3>
+            <p><strong>Name:</strong> {{ submitted_data.name }}</p>
+            <p><strong>Email:</strong> {{ submitted_data.email }}</p>
+            <p><strong>Subject:</strong> {{ submitted_data.subject }}</p>
+            <p><strong>Message:</strong> {{ submitted_data.message }}</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

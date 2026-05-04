@@ -1,0 +1,11 @@
+{% load static %}
+<nav class="main-nav">
+    <div class="nav-container">
+        <a href="/" class="logo">MyPortfolio</a>
+        <ul class="nav-links">
+            <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}>🏠 Home</a></li>
+            <li><a href="/about/" {% if '/about' in request.path %}class="active"{% endif %}>👤 About</a></li>
+            <li><a href="/contact/" {% if '/contact' in request.path %}class="active"{% endif %}>📧 Contact</a></li>
+        </ul>
+    </div>
+</nav>
